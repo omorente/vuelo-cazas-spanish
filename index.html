@@ -1489,7 +1489,9 @@ function thSpawn(t,age0,near){const f=near?ship.g.position:(TH.c||ship.g.positio
   if(!t.cu){t.mat=new THREE.MeshLambertMaterial({color:0xf4f6fa,emissive:0x6d7684,transparent:true,opacity:0,depthWrite:false});t.cu=new THREE.Mesh(thCuGeo(),t.mat);t.cu.rotation.y=Math.random()*6.3;t.cu.renderOrder=-1;TH.G.add(t.cu);}t.cu.visible=false;return t;}
 function thInit(){const k=thConv();TH={k,list:[],c:opt.xc?{x:-12000,z:-14600}:null,R:opt.xc?16000:13500,blue:WXNOW==='h',G:new THREE.Group(),zi:GLD.fieldY+((curTOD==='a'||curTOD==='m')?1150:1600),sink:-.5*k,off:false};GLD.G.add(TH.G);if(!k)return;
   for(let i=0;i<15;i++){const near=i<3;TH.list.push(thSpawn({},near?.25+i*.12:Math.random(),near));TH.list[i].age*=TH.list[i].life;}
+  if(opt.xc){const B=bases.find(b=>b.name==='El Tiétar'),P=[ship.g.position,XC_P[0],XC_P[1]].concat(B?[B.g.position]:[]);let n=0;for(let i=0;i<P.length-1;i++){const a=P[i],b=P[i+1],L=Math.hypot(b.x-a.x,b.z-a.z);for(let s=(i?0:2500);s<L-1500;s+=3200){const u=s/L,x=a.x+(b.x-a.x)*u+(Math.random()-.5)*600,z=a.z+(b.z-a.z)*u+(Math.random()-.5)*600,t=thSpawn({},0,false);t.fix={x,z};thFix(t,(n++%3)/3+.1);TH.list.push(t);}}}/* VEL1: térmicas garantizadas en la ruta de la travesía */
   if(!TH.blue)clouds.forEach(c=>c.visible=false);}
+function thFix(t,a){t.x=t.fix.x;t.z=t.fix.z;t.gy=heightAt(t.x,t.z);t.w0=Math.max(t.w0,2.4*Math.max(TH.k,.55));t.R=180;t.life=1500;t.age=t.life*(a==null?.12:a*.6);}
 function thOff(){if(TH){TH.off=true;TH.list.forEach(t=>t.cu.visible=false);}}
 function thEnv(t){const a=t.age/t.life;return a<0?0:a<.12?a/.12:a<.75?1:a<1?(1-a)/.25:0;}
 function thFz(zn){return zn<=0||zn>1?0:Math.sqrt(Math.min(1,zn/.12))*(1-.3*zn)*(zn>.9?1.15:1);}
@@ -1510,7 +1512,7 @@ function wvRaw(x,y,z){const c=scNear(x,z),Wl=Math.hypot(WIND.x,WIND.z);if(Wl<4||
   let fe=1;if(c.i===0)fe=SS(c.t,0,.5);if(c.i===SC.length-2)fe=Math.min(fe,1-SS(c.t,.5,1));
   const ph=Math.sin(2*Math.PI*s/lam),dec=Math.exp(-s/(3.5*lam)),env=SS(y,top-700,top+600)*(1-SS(y,7500,9500));
   const rot=(s>.35*lam&&s<1.2*lam?Math.sin(Math.PI*(s-.35*lam)/(.85*lam)):0)*(1-SS(y,top-100,top+350))*fe*A/4;
-  return {w:-A*ph*dec*env*fe-A*.35*ph*dec*Math.max(0,rot/(A/4||1))*fe,rot,s,lam,A,top,nx,nz,c};}
+  let w=-A*ph*dec*env*fe-A*.35*ph*dec*Math.max(0,rot/(A/4||1))*fe;if(w<0&&s>.5*lam)w=Math.max(w*.45,-2);/* VEL1: descendencia fuerte solo a sotavento inmediato */return {w,rot,s,lam,A,top,nx,nz,c};}
 function wvAt(x,y,z){if(!WV)return 0;const r=wvRaw(x,y,z);WV.last=r;return r?r.w:0;}
 function wvInit(){WV={N:.011,G:new THREE.Group(),said:{}};GLD.G.add(WV.G);const f=opt.xc?bases.find(b=>b.name==='El Tiétar').g.position:ship.g.position,r=wvRaw(f.x,3000,f.z);if(!r)return;WV.top=r.top;WV.lam=r.lam;
   const c=r.c,dx=-r.nz,dz=r.nx,base=new THREE.SphereGeometry(1,24,10),lm=new THREE.MeshLambertMaterial({color:0xf6f8fb,emissive:0x707a88,transparent:true,opacity:.93,depthWrite:false}),rm=new THREE.MeshLambertMaterial({color:0xc9ced6,emissive:0x50565f,transparent:true,opacity:.85,depthWrite:false});
@@ -1634,7 +1636,7 @@ function updRL(dt){const g=GLD,pp=plane.position;if(state!=='fly'||g.tow){g.rl=0
   const agl=pp.y-heightAt(pp.x,pp.z);if(agl<60&&g.rlT<=0&&!g.tow){g.rlT=8;toast('¡Muy cerca del terreno! Separa de la ladera y coge velocidad',2.5);}
   if(opt.rd){if(r>.5)g.rdT=(g.rdT||0)+dt;if(!g.said.rgoal&&g.rdT>300){g.said.rgoal=1;report.push('Objetivo cumplido: 5 min en ladera');radio(CS(),glFN()+', '+CS()+', en ladera de la sierra, todo bien. Regreso en unos minutos.');setTimeout(()=>{if(GLD)radio(glFN(),'Recibido. Cuidado con el sotavento al volver.');},1500);toast('¡Objetivo! 5 minutos en ladera. Vuelve al campo con altura: el viento cambia la senda',4);}}}
 function updTH(dt){if(!TH||!TH.k||TH.off)return;const g=GLD,pp=plane.position;
-  TH.list.forEach(t=>{t.age+=dt;if(t.age>t.life+220){thSpawn(t,0,Math.random()<.25);}
+  TH.list.forEach(t=>{t.age+=dt;if(t.age>t.life+220){thSpawn(t,0,Math.random()<.25);if(t.fix)thFix(t);}else if(t.fix&&t.age>t.life*.74){thFix(t);}
     if(TH.blue)return;const zi=thZi(t.gy),wr=Math.max(.8,t.w0*.6),tr=Math.max(0,zi-t.gy)/wr,tc=Math.min(260,tr);let s=0,o=0;
     if(t.age>tc*.6&&t.age<t.life){s=clamp((t.age-tc*.6)/240,.15,1);o=.95;}else if(t.age>=t.life){const u=(t.age-t.life)/220;s=1-u*.35;o=.95*(1-u);}
     t.cu.visible=o>.02;if(!t.cu.visible)return;const W=(520+t.w0/Math.max(TH.k,.3)*130)*s;t.cu.scale.set(W,W*.8*(.6+.4*s),W);t.cu.position.set(t.x+WIND.x*tr*.8,zi-W*.07,t.z+WIND.z*tr*.8);t.mat.opacity=o;});
@@ -1672,7 +1674,8 @@ function glAct(){if(!GLD)return false;
   if(GLD.tow&&state==='fly'){glRelease('piloto');return true;}
   if(GLD.tow&&state==='deck'&&GLD.st!=='ready'){glRelease('piloto');return true;}
   return false;}
-function glRelease(by){if(!GLD||!GLD.tow)return;GLD.tow=false;GLD.rope.visible=false;if(GLD.tug){GLD.tug.st='away';GLD.tug.t=0;}if(GLD.winch){GLD.winch.st='done';}setAction(null);
+function thNear(px,py,pz,ahead,hd){if(!TH||!TH.k||TH.off||!TH.list.length)return;let t=null;for(const q of TH.list){if(q.fix)continue;const d=Math.hypot(q.x-px,q.z-pz);if(!t||d>t._d){t=q;t._d=d;}}if(!t)return;const x=px-Math.sin(hd)*ahead,z=pz-Math.cos(hd)*ahead;thSpawn(t,0,false);t.w0=Math.max(t.w0,(2.6+Math.random()*.8)*Math.max(TH.k,.55));t.R=190;t.gy=heightAt(x,z);const wr=Math.max(.8,t.w0*.6),tr=Math.max(0,py-t.gy)/wr;t.x=x-WIND.x*tr*.8;t.z=z-WIND.z*tr*.8;t.gy=heightAt(t.x,t.z);t.life=Math.max(t.life,1000);t.age=t.life*.15;}/* VEL1: una térmica buena cerca de la suelta */
+function glRelease(by){if(!GLD||!GLD.tow)return;{const f=fwdOf(plane.quaternion);thNear(plane.position.x,plane.position.y,plane.position.z,650,Math.atan2(-f.x,-f.z));}GLD.tow=false;GLD.rope.visible=false;if(GLD.tug){GLD.tug.st='away';GLD.tug.t=0;}if(GLD.winch){GLD.winch.st='done';}setAction(null);
   const agl=Math.round(plane.position.y-GLD.fieldY);report.push('Suelta a '+Math.max(0,agl)+' m sobre el campo');if(GLD.tug&&trim<-.05)setTimeout(()=>{if(GLD&&!GLD.tow&&trim<-.05&&state==='fly'){toast('Suelto: lleva el compensador atrás para planear a 90 km/h',3);speak('Compensa para planear');}},3500);
   if(by==='piloto'&&!GLD.winch){radio(CS(),'Soltando. Gracias.');setTimeout(()=>{if(GLD)radio(tugN(),'Libre. Buen vuelo.');},1400);}
   if(GLD.winch){if(by==='auto')toast('Suelta automática del cable',2);radio(CS(),'Suelto. Gracias, torno.');setTimeout(()=>{if(GLD)radio('Torno','Recibido. Cable fuera.');},1400);}
@@ -1697,10 +1700,10 @@ function updWinch(dt){const g=GLD,w=g.winch,pp=plane.position;w.t+=dt;
   if(g.tow){const [hk,dr]=glWHooks(),L=hk.distanceTo(dr),pa=g.rope.geometry.attributes.position,sag=w.st==='launch'?Math.min(18,L*.012):0;for(let i=0;i<14;i++){const u=i/13,q=hk.clone().lerp(dr,u);if(w.st==='launch'){q.y-=Math.sin(u*Math.PI)*sag;}else{q.y=Math.max(heightAt(q.x,q.z),g.fieldY-.42)+.45;}pa.setXYZ(i,q.x,q.y,q.z);}pa.needsUpdate=true;}}
 function glHooks(){plane.updateMatrixWorld();GLD.tug.g.updateMatrixWorld();const hg=plane.localToWorld(V().set(0,-.3,-3.9)),ht=GLD.tug.g.localToWorld(GLD.tug.hk.clone());return [hg,ht];}
 function glTowAcc(dt){const a=V();if(!GLD||!GLD.tow||state!=='fly')return a;if(GLD.winch){const w=GLD.winch;if(w.st!=='launch')return a;const [hk,dr]=glWHooks(),d=dr.sub(hk),L=d.length();return d.divideScalar(Math.max(L,1)).multiplyScalar(clamp(1.5*(w.vT-speed)+5.5,0,16));}const [hg,ht]=glHooks(),d=ht.clone().sub(hg),L=d.length();if(L<=GLD.L)return a;
-  const dir=d.divideScalar(L),rel=GLD.tug.vel.clone().sub(vel).dot(dir),k=clamp(.9*(L-GLD.L)+.8*rel,0,14);if(GLD.tug.st==='roll'&&dir.y<0){dir.y=0;}return dir.multiplyScalar(k);}
+  const dir=d.divideScalar(L),rel=GLD.tug.vel.clone().sub(vel).dot(dir),k=clamp(.9*(L-GLD.L+1.2)+1.9*rel,0,12);/* VEL1: amortiguación crítica: cable tenso, sin tirones ni rebotes */if(GLD.tug.st==='roll'&&dir.y<0){dir.y=0;}return dir.multiplyScalar(k);}
 function glRoll(rs,dt){const br=GLD&&GLD.brk?4.5:0;if(GLD&&GLD.eng&&GLD.eng.on)return Math.max(0,rs+(glEngAcc(rs)-.55-br)*dt);if(GLD&&GLD.winch&&GLD.tow&&GLD.winch.st==='launch')return rs+clamp(1.5*(GLD.winch.vT-rs)+5.5,0,16)*dt-br*dt;if(GLD&&GLD.tug&&GLD.tow&&GLD.st==='tow'){const [hg,ht]=glHooks();if(hg.distanceTo(ht)>=GLD.L-.4)return Math.max(rs,GLD.tug.v);}return Math.max(0,rs-(1.2+throttle*1.5+br+(glAB()>.95&&!(GLD&&GLD.tow)?2.6:0))*dt);}/* VSM8: en el L-13 la palanca de aerofrenos al fondo frena la rueda */
 function glStab(dt,pi){if(state!=='fly')return;const tow=GLD&&GLD.tow&&!GLD.winch;
-  if(((tow&&GLD.tug&&(GLD.tug.st==='roll'||plane.position.y-GLD.fieldY<6))||(GLD&&GLD.eng&&GLD.eng.on&&phase==='self'&&plane.position.y-GLD.fieldY<6))&&aidNow!=='r'){const h=plane.position.y-GLD.fieldY;if(h<2.6)vel.y=Math.max(vel.y,(2.6-h)*.9);}// detrás del remolcador, bajo y sin volver a tocar la pista
+  if(((tow&&GLD.tug&&(GLD.tug.st==='roll'||plane.position.y-GLD.fieldY<6))||(GLD&&GLD.eng&&GLD.eng.on&&phase==='self'&&plane.position.y-GLD.fieldY<6))&&aidNow!=='r'){const h=plane.position.y-GLD.fieldY,rl=tow&&GLD.tug&&GLD.tug.st==='roll',cap=rl?1:2.6;if(h<cap)vel.y=Math.max(vel.y,(cap-h)*.9);if(rl&&h>1){vel.y=Math.min(vel.y,(1-h)*2);if(!GLD.said.dociL&&h>1.6){GLD.said.dociL=1;toast('Quédate a 1 m de la pista hasta que despegue la avioneta',2.5);}}}// detrás del remolcador, bajo y sin volver a tocar la pista
   {const q=plane.quaternion,r=V().set(1,0,0).applyQuaternion(q),u=V().set(0,1,0).applyQuaternion(q),sb=r.y,cb=u.y;if(cb>.25&&!(GLD&&GLD.winch&&GLD.tow)){plane.rotateX(Math.min(.35,9.8*sb*sb/(Math.max(speed,12)*cb))*dt);}}// viraje coordinado: el planeador compensado mantiene el ángulo de ataque en el viraje
   if(GLD&&GLD.winch&&GLD.tow&&aidNow!=='r'&&Math.abs(input.pitch)<.08){const agl=plane.position.y-GLD.fieldY,el=GLD.winch.el||0,th=(agl<10?3:Math.max(5,Math.min(34,3+(agl-10)*.65)-Math.max(0,el-35)*1.3))*D2R,f=fwdOf(plane.quaternion),cur=Math.asin(clamp(f.y,-1,1));plane.rotateX(clamp(th-cur,-.4,.4)*(aidNow==='c'?1.1:.5)*dt);return;}
   if(GLD&&GLD.winch&&GLD.tow)return;
@@ -1732,13 +1735,13 @@ function updGL(dt){if(!GLD||!opt.gl)return;const g=GLD,tg=g.tug,pp=plane.positio
   if(tg.st==='tense'){tg.v=1.6;const [hg,ht]=glHooks();if(hg.distanceTo(ht)>=g.L-.3){tg.v=0;tg.st='taut';tg.t=0;}}
   else if(tg.st==='taut'){tg.v=0;if(tg.t>2.2&&!g.said.out){g.said.out=1;radio(CS(),'Todo fuera.');}if(tg.t>3.6){tg.st='roll';g.st='tow';radio(tugN(),'¡Remolcando!');speak('Remolcando');}}
   else if(tg.st==='roll'){tg.v=Math.min(31,tg.v+2.1*dt);pitch=tg.nose?-.06*THREE.MathUtils.smoothstep(tg.v,24,30):.18-.18*Math.min(1,tg.v/18);if(tg.v>=30){tg.st='climb';tg.t=0;}}
-  else if(tg.st==='climb'||tg.st==='circle'){tg.v+=(34-tg.v)*Math.min(1,dt*.5);const gAgl=pp.y-g.fieldY,clr=tgp.y-Math.max(heightAt(tgp.x+fT.x*400,tgp.z+fT.z*400),heightAt(tgp.x+fT.x*1000,tgp.z+fT.z*1000),heightAt(tgp.x,tgp.z)),want=g.tow&&state!=='fly'?.2:(clr<320?3:(g.tow&&g.relH&&gAgl>=g.relH?0:2.4));tg.vy+=(want-tg.vy)*Math.min(1,dt*.8);pitch=-tg.vy/tg.v;
+  else if(tg.st==='climb'||tg.st==='circle'){tg.v+=(34-tg.v)*Math.min(1,dt*.5);const gAgl=pp.y-g.fieldY,clr=tgp.y-Math.max(heightAt(tgp.x+fT.x*400,tgp.z+fT.z*400),heightAt(tgp.x+fT.x*1000,tgp.z+fT.z*1000),heightAt(tgp.x,tgp.z)),want=g.tow&&state!=='fly'?.2:(clr<120?3:(g.tow&&g.relH&&gAgl>=g.relH?0:2.5))/* VEL1: subida constante */;tg.vy+=(want-tg.vy)*Math.min(1,dt*.8);pitch=-tg.vy/tg.v;
     if(tg.st==='climb'&&(agl>180||(agl>60&&heightAt(tgp.x+fT.x*900,tgp.z+fT.z*900)>tgp.y-140))){tg.st='circle';const hl=heightAt(tgp.x+fT.z*1500,tgp.z-fT.x*1500),hr=heightAt(tgp.x-fT.z*1500,tgp.z+fT.x*1500);tg.cd=hl>hr+40?-1:1;}if(tg.st==="circle"&&(opt.rd||(opt.wave&&!opt.xc))&&g.tow&&tgp.y-g.fieldY>120){if(!g.wp)g.wp=opt.wave?[WV&&WV.wp?WV.wp:{x:tgp.x,z:tgp.z}]:(ship&&ship.name==='Corral de Ayllón'?[{x:-4600,z:-18300},RD_P]:[RD_P]);let P=g.wp[0],dx=P.x-tgp.x,dz=P.z-tgp.z,d=Math.hypot(dx,dz);if(d<700&&g.wp.length>1){g.wp.shift();P=g.wp[0];dx=P.x-tgp.x;dz=P.z-tgp.z;d=Math.hypot(dx,dz);}let turn=.045;if(d>700){const dh=((Math.atan2(-dx,-dz)-tg.hd+Math.PI*3)%(Math.PI*2))-Math.PI;turn=clamp(dh*.5,-.06,.06);}tg.hd+=turn*dt;bank=-clamp(turn*8,-.45,.45);g.rdD=g.wp.length===1?d:1e9;}else if(tg.st==='circle'){const cd=tg.cd||1,turn=(Math.abs(((tg.hd-g.hd0+Math.PI*3)%(Math.PI*2))-Math.PI)<2.6||tg.t<0)?.026:.045;tg.hd+=turn*cd*dt;bank=-Math.min(.45,turn*8)*cd;}
     if(g.tow&&!g.said.rel&&(g.relH?(gAgl>=g.relH&&(!opt.rd||(g.rdD||1e9)<1300)):(WV&&pp.y>=(WV.top||0)+100&&(g.rdD||1e9)<1500))){g.said.rel=1;g.relT=0;tg.rock=5;radio(tugN(),g.relH?Math.round(g.relH)+' metros. Te alabeo: suelta.':'En la onda. Te alabeo: suelta.');toast('El remolcador alabea: ¡SUELTA!',3);}
     if(g.said.rel&&g.tow){g.relT+=dt;if(g.relT>12&&!(tg.rock>0)){g.relT=0;tg.rock=4;toast('El remolcador vuelve a alabear: ¡SUELTA!',2.5);speak('Suelta');}}}// VSM: el remolcador no corta: alabea otra vez hasta que sueltas
   else if(tg.st==='away'){tg.hd-=.07*dt;bank=.5;tg.vy+=(-4-tg.vy)*Math.min(1,dt*.5);pitch=.1;if(tg.t>70)tg.g.visible=false;}
   if(g.hd0==null)g.hd0=tg.hd;
-  fT.set(-Math.sin(tg.hd),0,-Math.cos(tg.hd));tg.vel.copy(fT).multiplyScalar(tg.v);if(tg.st==='climb'||tg.st==='circle'||tg.st==='away')tg.vel.addScaledVector(WIND,clamp(agl/40,0,1));tg.vel.y=tg.st==='roll'||tg.st==='wait'||tg.st==='tense'||tg.st==='taut'?0:tg.vy+(opt.wave&&WV&&tg.st!=='away'?clamp((wvRaw(tgp.x,tgp.y,tgp.z)||{w:0}).w,-3,5):0);tgp.addScaledVector(tg.vel,dt);
+  fT.set(-Math.sin(tg.hd),0,-Math.cos(tg.hd));tg.vel.copy(fT).multiplyScalar(tg.v);if(tg.st==='climb'||tg.st==='circle'||tg.st==='away')tg.vel.addScaledVector(WIND,clamp(agl/40,0,1));tg.vel.y=tg.st==='roll'||tg.st==='wait'||tg.st==='tense'||tg.st==='taut'?0:tg.vy+(opt.wave&&WV&&tg.st==='away'?clamp((wvRaw(tgp.x,tgp.y,tgp.z)||{w:0}).w,-3,5):0);tgp.addScaledVector(tg.vel,dt);
   if(tg.st==='roll'||tg.st==='tense'||tg.st==='taut'||tg.st==='wait')tgp.y=Math.max(heightAt(tgp.x,tgp.z),g.fieldY-.42)+.42+1.55-(pitch>0?0:0);
   if(tgp.y<heightAt(tgp.x,tgp.z)+2&&tg.st==='away')tg.g.visible=false;
   if(tg.rock>0){tg.rock-=dt;bank+=Math.sin(tg.rock*5.5)*.5;}
@@ -1746,11 +1749,12 @@ function updGL(dt){if(!GLD||!opt.gl)return;const g=GLD,tg=g.tug,pp=plane.positio
   // --- cable (catenaria aproximada) y avisos de posición
   if(g.tow){const [hg,ht]=glHooks(),L=hg.distanceTo(ht),sag=Math.max(0,(g.L-L))*.35+.6,pa=g.rope.geometry.attributes.position;for(let i=0;i<14;i++){const u=i/13,q=hg.clone().lerp(ht,u);q.y-=Math.sin(u*Math.PI)*sag;pa.setXYZ(i,q.x,q.y,q.z);}pa.needsUpdate=true;
     if(state==='fly'){const loc=tg.g.worldToLocal(pp.clone()),dy=loc.y,lat=loc.x;
-      if(dy>20)g.hiT+=dt;else g.hiT=Math.max(0,g.hiT-dt);if(Math.abs(lat)>40)g.latT+=dt;else g.latT=Math.max(0,g.latT-dt);glTowCoach(dt,loc);
+      if(dy>26)g.hiT+=dt;else g.hiT=Math.max(0,g.hiT-dt);if(Math.abs(lat)>55)g.latT+=dt;else g.latT=Math.max(0,g.latT-dt);glTowCoach(dt,loc);
       if(g.hiT>.8&&!g.said.hi){g.said.hi=1;toast('¡Demasiado alto! Baja detrás del remolcador',2);speak('Muy alto, baja');}if((g.hiT>3||g.latT>4)&&!(tg.rock>0)&&!g.said.rockE){g.said.rockE=1;tg.rock=3;toast('El remolcador alabea: ¡SUELTA YA!',2.5);}if(g.hiT<.3&&g.latT<.3)g.said.rockE=0;if(dy<10)g.said.hi=0;
-      if(g.hiT>6.5){radio(tugN(),'¡Muy alto, me levantas la cola! ¡Te suelto!');speak('Te suelto');glRelease('remolcador');}
-      else if(loc.z<6&&Math.abs(lat)<25){radio(tugN(),'¡Me adelantas! ¡Te suelto!');toast('Has adelantado al remolcador: el cable se suelta',3);speak('Me adelantas');glRelease('remolcador');}
-      if(g.latT>7){radio(tugN(),'¡Te sales de la línea! ¡Te suelto!');glRelease('remolcador');}
+      if(g.hiT>9){radio(tugN(),'¡Muy alto, me levantas la cola! ¡Te suelto!');speak('Te suelto');glRelease('remolcador');}
+      else if(loc.z<6&&Math.abs(lat)<25&&dy>-15){radio(tugN(),'¡Me adelantas! ¡Te suelto!');toast('Has adelantado al remolcador: el cable se suelta',3);speak('Me adelantas');glRelease('remolcador');}
+      if(dy<-30)g.loT=(g.loT||0)+dt;else g.loT=0;if(g.loT>5){radio(tugN(),'¡Muy bajo, me tiras de la cola! ¡Te suelto!');speak('Te suelto');glRelease('remolcador');}
+      if(g.latT>10){radio(tugN(),'¡Te sales de la línea! ¡Te suelto!');glRelease('remolcador');}
       if(dy>-3.5&&dy<1.5&&Math.abs(lat)<6){gust.x+=(Math.random()-.5)*6*dt*10;gust.y+=(Math.random()-.5)*4*dt*10;}
       if(phase!=='tow'){setPhase('tow');setAction('Soltar');}}}
   }
@@ -2283,7 +2287,7 @@ const TYPES={
   mpa:{app:115,vs:44,tw:4.8,cd:1.5e-4,aoaMax:16,make:makeC295,min:60,mil:240,max:240,stall:44,roll:1.15,pitch:.6,grav:1.2,missiles:0,flares:60,gun:0,ab:false,other:'pc21'},
   pc21:{app:110,vs:43,tw:6,cd:1.05e-4,aoaMax:20,make:makePC21,min:45,mil:190,max:190,stall:43,roll:3,pitch:1.05,grav:1.4,missiles:0,flares:0,gun:0,ab:false,other:'c101'},
   f5:{app:155,vs:76,tw:5.2,twab:8.6,cd:9.6e-5,aoaMax:24,make:makeF5,min:75,mil:230,max:300,stall:76,roll:3.1,pitch:1.05,grav:1.6,missiles:2,flares:30,gun:280,ab:true,other:'c101'},
-  hj:{app:145,vs:70,tw:6.6,twab:11,cd:9.4e-5,aoaMax:26,make:makeHJ,min:75,mil:250,max:320,stall:70,roll:3.0,pitch:1.15,grav:1.6,missiles:2,flares:30,gun:0,ab:true,other:'f5'},
+  hj:{app:145,vs:70,tw:6.6,twab:11,cd:9.4e-5,aoaMax:26,fbw:1,gLim:8,make:makeHJ,min:75,mil:250,max:320,stall:70,roll:3.0,pitch:1.15,grav:1.6,missiles:2,flares:30,gun:0,ab:true,other:'f5'},
   ela07:{app:45,vs:10,tw:4.4,cd:0,aoaMax:40,make:makeELA07,min:15,mil:90,max:90,stall:10,roll:1.3,pitch:.9,grav:3,missiles:0,flares:0,gun:0,ab:false,gyro:true,other:'pc21'},
   ef:{app:145,vs:72,tw:6.8,twab:12,cd:9e-5,aoaMax:25,make:makeEF,min:75,mil:260,max:320,stall:72,roll:2.3,pitch:1.25,grav:1.6,missiles:6,flares:40,gun:150,ab:true,other:'f18'}};
 
@@ -3261,6 +3265,7 @@ function fly(dt){
   let va=vel.clone().sub(Wv),vfw=va.dot(f);const lowS=T.hover&&vfw<45;hover=T.hover&&noz>45&&speed<60;
   const aoa=Math.atan2(-va.dot(u),Math.max(vfw,1))*R2D,prate=T.pitch*Math.min(1,(aidNow==='r'?11:7.5)*9.8/Math.max(vfw*T.pitch,1))*(dmg.hyd?.5:1);
   if(aidNow!=='r'&&pi>0&&aoa>T.aoaMax&&vfw>30)pi=0;
+  if(T.fbw&&pi>0&&state==='fly'){pi=Math.min(pi,clamp((T.aoaMax-5-aoa)/5,0,1));pi*=clamp((T.gLim-gFilt)/1.2,0,1);}/* HJ1: control de vuelo digital del Hürjet: limita ángulo de ataque y g; tirando a fondo gira al máximo sin entrar en pérdida */
   plane.rotateX(pi*prate*dt*(lowS?.6:1));plane.rotateZ(-ro*T.roll*dt*(lowS?.5:1)*(dmg.hyd?.5:1));if(dmg.wing)plane.rotateZ(dmg.wing*.12*dt);
   if(lowS&&PEDS==='a'&&!yaw)yaw=ro*.8;if((T.glider||T.gyro)&&PEDS==='a'&&!yaw)yaw=ro*.2*clamp(speed/25,.5,1.5);if(lowS)q.premultiply(qa.setFromAxisAngle(Y,-yaw*.6*dt));else if(T.glider||T.gyro){const vf=Math.max(va.dot(f),8),sbt=clamp(va.dot(r)/vf,-.7,.7);plane.rotateY(-GL_DIR*(sbt+GL_RUD*yaw)*dt);}/* VSM9: velero con estabilidad de dirección (el morro sigue al aire) y pedal que da un ángulo de derrape: con palanca a un lado y pedal al otro, resbale */else plane.rotateY(-yaw*.35*dt);if(T.glider)plane.rotateY(ro*.14*clamp(speed/25,.5,1.5)*dt);/* VSM: guiñada adversa: al alabear, el morro se va al lado contrario; se corrige con pedal (el hilo de lana lo muestra) */
   r.set(1,0,0).applyQuaternion(q);u.set(0,1,0).applyQuaternion(q);if(aidNow==='c'&&Math.abs(ro)<.05&&u.y>0)plane.rotateZ(-r.y*(lowS?2:1.1)*dt);
@@ -3268,20 +3273,21 @@ function fly(dt){
   f=fwdOf(q);u.set(0,1,0).applyQuaternion(q);r.set(1,0,0).applyQuaternion(q);vfw=va.dot(f);const vu=va.dot(u),vr=va.dot(r);
   const tA=thrustAcc(th)*engF()/mF*(hover?1:thrustK(sg,Mn)),acc=f.clone().multiplyScalar(Math.cos(nz)*tA).addScaledVector(u,Math.sin(nz)*tA).add(V().set(0,-9.8,0));
   const gyR=T.gyro?(GY?GY.rpm:1):1,gyV=T.gyro?Math.hypot(Math.max(vfw,0),1.6*Math.max(-vu,0)):0;/* AUTO1: el rotor sustenta con el aire que lo atraviesa (de frente y de abajo) y con sus vueltas; no da sustentación negativa */
-  const Lmax=T.gyro?9.8*Math.min(Math.pow(gyV/vsE,2),3.5)*gyR*gyR:9.8*Math.min(Math.pow(Math.max(vfw,0)/vsE,2),aidNow==='r'?11:7.5)*(dmg.wing?.75:1),aU=T.gyro?clamp(-3*vu+9.8*u.y,-.5,Math.max(Lmax,-.5)):clamp(-3*vu+9.8*u.y-tA*Math.sin(nz),-Lmax,Lmax);
+  const Lmax=T.gyro?9.8*Math.min(Math.pow(gyV/vsE,2),3.5)*gyR*gyR:9.8*Math.min(Math.pow(Math.max(vfw,0)/vsE,2),T.fbw?T.gLim:aidNow==='r'?11:7.5)*(dmg.wing?.75:1),aU=T.gyro?clamp(-3*vu+9.8*u.y,-.5,Math.max(Lmax,-.5)):clamp(-3*vu+9.8*u.y-tA*Math.sin(nz),-Lmax,Lmax);
   {const rv=vfw/Math.max(vsE,1),pull=Math.max(0,aU)/9.8;let b=state==='fly'&&!hover?clamp((1.22-rv)/.22,0,1)*Math.min(1,pull*.8+.2):0;if(Mn>.9&&Mn<1.04)b=Math.max(b,.35*Math.min(1,pull/2));BUF+=(b-BUF)*Math.min(1,dt*6);if(BUF>.45){SND.bv=(SND.bv||0)-dt;if(SND.bv<=0){SND.bv=.3;vib(12);}}}
   if(T.glider){const sa=clamp((Math.abs(aoa)-T.aoaMax)/25,0,1);if(sa>0)acc.addScaledVector(u,-.028*vu*Math.abs(vu)*sa);}// VSM: con el ala en pérdida, el aire frena la caída «de plano»
   acc.addScaledVector(T.glid&&va.lengthSq()>25?u.clone().addScaledVector(va.clone().normalize(),-u.dot(va.clone().normalize())).normalize():u,aU).addScaledVector(r,clamp(T.glider?-GL_SY*Math.max(speed,8)*vr:-3*vr,-Lmax*.4,Lmax*.4));
   if(T.glid){const v=Math.max(speed,8),n=Math.max(Math.min(Math.abs(aU)/9.8,1/Math.max(.35,Math.abs(u.y))),Math.min(1/Math.max(.4,Math.abs(u.y)),2.5)),A=T.glid[0]*(1+Math.max(glAB(),GLD&&GLD.abAuto||0)*GL_AB+GL_SL*Math.pow(vr/Math.max(vfw,8),2)+flaps*.35+(GLD&&GLD.eng?GLD.eng.out*3.5:0)),B=T.glid[1]*Math.max(1,n*n)*(vfw<vsE*1.1?1.6:1)*Math.max(.35,1-geK)*clamp(Math.pow(Math.max(vfw,0)/vsE,2),0,1);acc.addScaledVector(va.clone().normalize(),-9.8*(A*v*v+B/(v*v)));acc.add(glTowAcc(dt));acc.addScaledVector(f,glEngAcc(v));}
   else if(T.gyro)gyDrag(acc,va,f,vfw,sg);
   else{const cd=T.cd*(1+(gearDown?3:0)+flaps*1.5+(abrk?1.5:0))*waveK(Mn);acc.addScaledVector(va,-(cd*speed+.012*waveK(Mn))*sg/(1-fuelFrac()*(1-fuel)));
-  acc.addScaledVector(f,-Math.min(8,.12*Math.abs(aU)*Math.pow(vsE/Math.max(vfw,vsE*.7),2))*Math.max(.3,1-geK));}
+  acc.addScaledVector(f,-Math.min(T.fbw?4:8,(T.fbw?.075:.12)*Math.abs(aU)*Math.pow(vsE/Math.max(vfw,vsE*.7),2))*Math.max(.3,1-geK));}
   if(LVL==='p'&&T.hover&&lowS&&Math.abs(input.pitch)<.05&&Math.abs(input.roll)<.05){const sv=ship?ship.vel:V();vel.x+=(sv.x-vel.x)*Math.min(1,dt*.8);vel.z+=(sv.z-vel.z)*Math.min(1,dt*.8);}
   vel.addScaledVector(acc,dt);plane.position.addScaledVector(vel,dt);
   if(!T.gyro&&!(T.hover&&nz>.6)&&vfw<vsE&&vfw>5)plane.rotateX(-(1-vfw/vsE)*.8*dt);
   if(T.glider&&state==='fly'){const ex=Math.abs(aoa)-T.aoaMax*.7;if(ex>0){const qk=clamp(speed/18,.35,2.5);plane.rotateX(-Math.sign(aoa)*ex*D2R*1.8*qk*dt);}}// VSM: el estabilizador lleva el morro hacia el viento relativo (sale solo de la pérdida y de la caída de plano)
   // Realismo 2: en pérdida cae un ala; con la palanca atrás (ayudas «realista») entra en barrena. Se sale soltando la palanca y ganando velocidad
-  if(!T.glider&&!T.gyro&&aidNow!=='c'&&!ejected){const st=!(T.hover&&nz>.6)&&vfw<vsE*1.02&&vfw>8&&plane.position.y-heightAt(plane.position.x,plane.position.z)>6;
+  if(T.fbw)SPIN.k=0;if(T.fbw&&!ejected&&state==='fly'&&vfw<vsE*1.02&&vfw>8&&!SPIN.w){SPIN.w=1;toast('Muy lento: el control de vuelo baja el morro. Potencia',2.5);}else if(T.fbw&&vfw>vsE*1.2)SPIN.w=0;
+  if(!T.glider&&!T.gyro&&!T.fbw&&aidNow!=='c'&&!ejected){const st=!(T.hover&&nz>.6)&&vfw<vsE*1.02&&vfw>8&&plane.position.y-heightAt(plane.position.x,plane.position.z)>6;
     if(st){if(SPIN.k<=0){SPIN.dir=Math.abs(ro)>.05?Math.sign(ro):(Math.random()<.5?-1:1);SPIN.w=0;}SPIN.k=Math.min(1,SPIN.k+dt*(.5+Math.max(0,pi)*1.1+Math.abs(yaw)));}else SPIN.k=Math.max(0,SPIN.k-dt*(pi>.3?.4:1.6));
     if(SPIN.k>0){plane.rotateZ(-SPIN.dir*SPIN.k*(aidNow==='r'?1.5:.7)*dt);if(st&&SPIN.w<1){SPIN.w=1;toast('¡Pérdida! Palanca adelante y potencia',2.5);}
       if(aidNow==='r'&&SPIN.k>.7&&pi>.3){q.premultiply(qa.setFromAxisAngle(Y,-SPIN.dir*1.9*SPIN.k*dt));plane.rotateX(-.5*dt);if(SPIN.w<2){SPIN.w=2;toast('Barrena: suelta la palanca',3);}}}}else SPIN.k=0;
