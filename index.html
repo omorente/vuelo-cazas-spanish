@@ -64,22 +64,24 @@ body.lt #lev{right:auto;left:84px}
 #abSw,#fmSw{width:42px;height:46px;border-radius:10px;background:rgba(0,0,0,.45);border:2px solid rgba(255,255,255,.55);color:#fff;font:inherit;font-weight:800;font-size:12px;padding:0;touch-action:none;cursor:pointer}
 #fmSw{font-size:11px;background:rgba(110,193,255,.35)}
 #abSw.on{background:rgba(241,191,0,.8);color:#111}
+#bPrec{margin-top:4px;width:52px;height:34px;border-radius:10px;border:2px solid rgba(255,255,255,.55);background:rgba(0,0,0,.45);color:#fff;font:inherit;font-weight:800;font-size:12px;touch-action:none}#bPrec.on{background:rgba(255,196,60,.92);color:#111;border-color:#ffd77a}
+#gpCfg{position:fixed;inset:0;z-index:9999;background:rgba(8,16,26,.96);color:#fff;overflow:auto;padding:calc(env(safe-area-inset-top,0px) + 12px) 16px 24px;font-size:15px}#gpCfg h3{margin:4px 0 6px}#gpCfg .gr{display:flex;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid rgba(255,255,255,.12)}#gpCfg .gr b{flex:0 0 150px}#gpCfg .gv{flex:1;font-size:12px;opacity:.8;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#gpCfg button{font:inherit;font-weight:800;padding:7px 12px;border-radius:9px;border:0;background:#2b6cb0;color:#fff}#gpCfg button.x{background:#5a6270}#gpCfg button.w{background:#e0a800;color:#111}#gpCfg .bar{height:6px;background:#334;border-radius:3px;position:relative;width:80px;flex:0 0 80px}#gpCfg .bar i{position:absolute;top:0;bottom:0;width:6px;margin-left:-3px;background:#8dffb9;border-radius:3px}
 .lab{font-size:10px;font-weight:800;color:#fff;text-shadow:0 1px 2px #000;letter-spacing:.03em}
 #thrLbl{position:static!important;font-size:13px!important;font-weight:800!important;color:#111!important;text-shadow:none!important}
 #thr{width:54px!important;background:linear-gradient(90deg,rgba(0,0,0,.55),rgba(30,36,42,.6),rgba(0,0,0,.55))!important;border-radius:14px!important}
 #thrFill{left:24px!important;right:24px!important;opacity:.9}
 #thrH{position:absolute;left:3px;right:3px;height:34px;border-radius:9px;background:linear-gradient(180deg,#e2e6ea,#8a939b 55%,#5d666e);box-shadow:0 2px 6px rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;pointer-events:none;border:1px solid #2b3036}
 #thrMil,#thrIdle{position:absolute;left:0;right:0;font-size:10px;font-weight:800;color:rgba(255,255,255,.75);text-align:center;pointer-events:none}#thrMil{bottom:calc(85% - 15px)}#thrIdle{bottom:3px}
-#trimL{width:30px!important;background:repeating-linear-gradient(0deg,#22282e 0 5px,#47505a 5px 9px)!important;border-radius:8px!important}
+#trimL{width:46px!important;background:repeating-linear-gradient(0deg,#22282e 0 5px,#47505a 5px 9px)!important;border-radius:8px!important}
 .rb{width:58px!important;height:58px!important}#btns{grid-template-columns:repeat(2,58px)!important;gap:8px!important}
 .rb{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px}
 .rb svg{width:22px;height:22px;flex:none}.rb.s{flex-direction:row;gap:3px}.rb.s svg{width:15px;height:15px}.rb span{font-size:11px;line-height:1.05}
 #trimBox{position:fixed;left:12px;bottom:calc(env(safe-area-inset-bottom,0px) + 80px);display:flex;flex-direction:column;align-items:center;gap:3px}
 body.lt #trimBox{left:auto;right:12px}
-#trimL{position:relative;width:40px;height:140px;border-radius:12px;background:rgba(0,0,0,.45);border:2px solid rgba(255,255,255,.55);touch-action:none;cursor:pointer}
+#trimL{position:relative;width:52px;height:190px;border-radius:12px;background:rgba(0,0,0,.45);border:2px solid rgba(255,255,255,.55);touch-action:none;cursor:pointer}
 #trimC{position:absolute;left:5px;right:5px;top:50%;height:2px;background:rgba(255,255,255,.6)}
 .tl{position:absolute;left:0;right:0;text-align:center;color:#fff;font-weight:800;font-size:12px;pointer-events:none}
-#trimK{position:absolute;left:3px;right:3px;top:50%;height:24px;margin-top:-12px;border-radius:7px;background:rgba(141,255,185,.9);color:#111;font-size:11px;font-weight:800;display:flex;align-items:center;justify-content:center;pointer-events:none;transition:top .08s}
+#trimK{position:absolute;left:3px;right:3px;top:50%;height:28px;margin-top:-14px;border-radius:7px;background:rgba(141,255,185,.9);color:#111;font-size:11px;font-weight:800;display:flex;align-items:center;justify-content:center;pointer-events:none;transition:top .08s}
 #ped{position:fixed;left:12px;bottom:calc(env(safe-area-inset-bottom,0px) + 20px);width:170px;height:48px;border-radius:24px;background:rgba(0,0,0,.4);border:2px solid rgba(255,255,255,.55);touch-action:none;color:#fff;font-weight:800;font-size:13px;display:flex;align-items:center;justify-content:center}
 body.lt #ped{left:auto;right:12px}
 #pedK{position:absolute;top:6px;left:50%;width:32px;height:32px;margin-left:-16px;border-radius:50%;background:rgba(241,191,0,.85);pointer-events:none}
@@ -133,7 +135,7 @@ label.inv input{width:20px;height:20px;accent-color:var(--gold)}
   #obj{font-size:12px}
   #toast{top:50%}
   #ped{bottom:calc(env(safe-area-inset-bottom,0px) + 10px);height:42px}#pedK{top:3px}
-  #trimBox{bottom:calc(env(safe-area-inset-bottom,0px) + 60px)}#trimL{height:104px}
+  #trimBox{bottom:calc(env(safe-area-inset-bottom,0px) + 60px)}#trimL{height:150px}
   .rb{width:50px!important;height:50px!important}#btns{grid-template-columns:repeat(4,50px)!important}#nozL{height:104px}#fmSw,#abSw{height:36px}
 }
 /* pedales en el lado del acelerador: una mano palanca, la otra potencia y pedales */
@@ -184,7 +186,7 @@ body.glid #bAct.yel{background:radial-gradient(circle at 40% 35%,#fff3a0,#e8c200
   <button class="rb" id="bGun"></button><button class="rb" id="bRad"></button>
 </div>
 <div id="lev" class="hide"><div id="nozBox" class="hide bx"><div id="nozL"><div class="lt3"><span>0°</span><span>50°</span><span>90°</span></div><div id="nozK">0°</div></div><div class="lab">TOBERAS</div><button id="fmSw">STOL</button><div class="lab">MODO FLAPS</div></div><div id="flapBox" class="bx"><div id="flapL"><div class="lt3"><span>0</span><span>½</span><span>FULL</span></div><div id="flapK"></div></div><div class="lab">FLAPS</div></div><button id="abSw">AF</button><div class="lab">AEROFR.</div></div>
-<div id="trimBox" class="hide"><div id="trimL"><div id="trimC"></div><span class="tl" style="top:3px">+</span><span class="tl" style="bottom:3px">−</span><div id="trimK">0</div></div><div class="lab">COMP</div></div>
+<div id="trimBox" class="hide"><div id="trimL"><div id="trimC"></div><span class="tl" style="top:3px">+</span><span class="tl" style="bottom:3px">−</span><div id="trimK">0</div></div><div class="lab">COMP</div><button id="bPrec">PREC</button></div>
 <div id="ped" class="hide"><div id="pedK"></div><span>◀ PEDALES ▶</span></div><div id="radio" class="hide"></div><div id="rmenu" class="hide"></div>
 <div id="base"></div><div id="knob"></div><button id="tiltC" class="hide">Centrar mando</button>
 <div id="marker"><div class="d"></div><div id="mDist"></div></div>
@@ -268,8 +270,11 @@ body.glid #bAct.yel{background:radial-gradient(circle at 40% 35%,#fff3a0,#e8c200
     <button class="pick" data-m="p-gl3"><b>Vuelo en térmica</b><span>Corral de Ayllón. Remolque a 600 m, busca los cúmulos, centra la térmica y sube a 1.200 m sobre el campo. Vuelta y toma en la 18. Mejor de día y despejado.</span></button>
     <label class="inv"><input type="checkbox" id="lt" checked> Acelerador a la izquierda, palanca a la derecha</label>
     <label class="inv">Sensibilidad del mando <select id="sens"><option value="x">Mínima</option><option value="m">Muy suave</option><option value="s">Suave</option><option value="n">Normal</option><option value="r">Rápida</option></select></label>
+    <label class="inv">Modo precisión (mitad de sensibilidad) <select id="precSel"><option value="a">Automático en remolque, repostaje y aterrizaje</option><option value="b">Solo con el botón PREC</option></select></label>
+    <label class="inv">Al soltar la palanca <select id="holdSel"><option value="h">Mantiene la actitud (inclinación y morro)</option><option value="n">Libre</option></select></label>
     <label class="inv">Mando <select id="ctlSel"><option value="d">Dedo (palanca en pantalla)</option><option value="t">Inclinar el móvil</option><option value="m">Ratón (PC)</option></select></label>
     <label class="inv">Pedales <select id="pedSel"><option value="m">En pantalla</option><option value="g">Inclinar el móvil (como un volante)</option><option value="x3">Palanca → pedal 30 %</option><option value="x6">Palanca → pedal 60 %</option><option value="a">Automáticos (más fácil)</option></select></label>
+    <label class="inv"><button type="button" id="gpCfgB" style="font:inherit;font-weight:800;padding:6px 12px;border-radius:9px">Configurar mando, joystick o pedales</button></label>
     <label class="inv"><input type="checkbox" id="tdbgC"> Prueba de dedos (enseña cada dedo y el mando que coge)</label>
     <label class="inv">Comunicaciones <select id="commSel"><option value="a">Automáticas</option><option value="m">Manuales (tú hablas)</option><option value="i">IA: conversación libre</option></select></label>
     <label class="inv">Bengalas <select id="flrSel"><option value="a">Automáticas si te disparan</option><option value="m">Manuales</option></select></label>
@@ -2433,7 +2438,7 @@ const TUT0=[
  {t:'Alas niveladas, baja suave y toca. Después potencia al mínimo para frenar.',c:()=>state==='deck'}];let TUT=TUT0;
 function showTut(silent){const st0=TUT[tutStep];if(!st0)return;const st={t:st0.t.replace('{TK}',opt.tk==='mrtt'?'A330 MRTT':'A400M').replace('{APP}',T?T.app:'').replace('{TIRA}',invert?'tira suave de la palanca (dedo hacia abajo)':'arrastra el dedo suavemente hacia arriba')};$('obj').textContent='Paso '+(tutStep+1)+'/'+TUT.length+': '+st.t;$('obj').style.opacity=1;if(!silent)speak(st.t);}
 function tutUpdate(dt){tutT+=dt;const st=TUT[tutStep];if(st&&tutT>(st.min||1.5)&&st.c()){tutStep++;tutT=0;if(TUT[tutStep])showTut();else if(opt.les)lesDone();else{$('obj').textContent='¡Tutorial completado!';speak('Tutorial completado. Buen aterrizaje.');}}}
-let opt={},tutStep=0,tutT=0,f1Hint=false;function start(m,t,o){memMark();deck.tire=0;opt=o||{};engN=-1;sonic=false;SPIN.k=0;foldMan=null;mslLbl='';if(!f1Hint&&window.matchMedia&&matchMedia('(pointer:fine)').matches){f1Hint=true;setTimeout(()=>toast('Pulsa F1 para ver las teclas',4),5000);}commAuto=opt.tut?true:$('commSel').value==='a';commMode=opt.tut?'a':$('commSel').value;$('radio').innerHTML='';if(window.speechSynthesis){try{speechSynthesis.cancel();VQ.length=0;vCur=null;const u0=new SpeechSynthesisUtterance(' ');u0.volume=0;speechSynthesis.speak(u0);}catch(e){}}$('rmenu').classList.add('hide');initAudio();mode=m;type=t;T=TYPES[t];clearWorld();resetShips();dead=false;
+let opt={},tutStep=0,tutT=0,f1Hint=false;function start(m,t,o){memMark();ATT=null;deck.tire=0;opt=o||{};engN=-1;sonic=false;SPIN.k=0;foldMan=null;mslLbl='';if(!f1Hint&&window.matchMedia&&matchMedia('(pointer:fine)').matches){f1Hint=true;setTimeout(()=>toast('Pulsa F1 para ver las teclas',4),5000);}commAuto=opt.tut?true:$('commSel').value==='a';commMode=opt.tut?'a':$('commSel').value;$('radio').innerHTML='';if(window.speechSynthesis){try{speechSynthesis.cancel();VQ.length=0;vCur=null;const u0=new SpeechSynthesisUtterance(' ');u0.volume=0;speechSynthesis.speak(u0);}catch(e){}}$('rmenu').classList.add('hide');initAudio();mode=m;type=t;T=TYPES[t];clearWorld();resetShips();dead=false;
   glNeed(t);P=T.make(t==='c101'?{pa:opt.pa}:{});plane=P.g;detailPlane(P,t);P.pa=!!opt.pa&&t!=='pc21';finishPlane(P,t);upgradePlane(P,t);finMarks(P,t);{const DEC={f18:'12-01',ef:'14-01',av8:'01-914',sh:'NAVY 200',c101:opt.pa?'ÁGUILA 1':'E.25-01',f5:'AE.9-01',pc21:'792-01',hj:opt.pa?'ÁGUILA 1':'AE.10-01',mpa:'C295 MPA',a400:'T.23-01',blanik:'EC-CCB',swallow:'EC-BKS',twin:'EC-GTA',dg400:'EC-HDG',pirat:'EC-DPN',f20:'GE',a321:'AEW',cl415:'43-31',dhc515:'43-51',at802:'AT-802'},R0={f18:1.0,ef:.95,av8:1.1,sh:1.12,c101:.82,f5:.95,pc21:.75,mpa:1.5,a400:2.9,blanik:.66,swallow:.5,pirat:.55,twin:.6,dg400:.55,f20:1.07,a321:2.06,cl415:1.4,dhc515:1.4,at802:.7,hj:.92}[t];if(!P.noDec)[-1,1].forEach(sd=>{const d=new THREE.Mesh(new THREE.PlaneGeometry(1.8,.6),numMat(DEC[t]));if(P.decP)d.position.set(sd*P.decP[0],P.decP[1],P.decP[2]);else d.position.set(sd*R0,.15,{c101:.6,pc21:.9,f5:-.6,hj:3.3}[t]||-3.2);d.rotation.y=sd*Math.PI/2;plane.add(d);(P.decM=P.decM||[]).push(d);});decSnap(P,t);}paPaint(P,t);{const pm=cyl(.07,.09,2.2,mat(0x9aa0a6)),pv=PROBE[t];pm.position.set(pv[0],pv[1],pv[2]+1.1);pm.visible=false;plane.add(pm);P.probeM=pm;}navL=[];{const sp={ela07:1.0,sh:7.7,f18:6.5,ef:5.7,av8:4.9,c101:5.35,f5:4.05,pc21:4.65,mpa:12.9,a400:21.2,blanik:8.1,swallow:6.6,pirat:7.5,twin:8.75,dg400:8.5,f20:8,a321:17.9,cl415:14.3,dhc515:14.3,at802:9.1,hj:4.7}[t];navL.push(lightPts(plane,[[-sp,0,2.5]],0xff2a2a,7,1),lightPts(plane,[[sp,0,2.5]],0x30ff50,7,1),lightPts(plane,[[0,2.5,6.5]],0xffffff,9,1));}plane.traverse(o=>{if(o.isMesh)o.castShadow=true;});if(P.clip&&!P.clipPl){renderer.localClippingEnabled=true;P.clipPl=[0,1,2,3,4].map(()=>new THREE.Plane(Y.clone(),1e6));const cm=new Map();plane.traverse(o=>{if(!o.isMesh||!o.material||Array.isArray(o.material))return;let m=cm.get(o.material);if(!m){m=o.material.clone();m.clippingPlanes=P.clipPl;m.clipIntersection=true;cm.set(o.material,m);}o.material=m;});}scene.add(plane);ship=m==='naval'?(T.ship==='lincoln'?lincoln:jc1):m==='base'?bases.find(b=>b.name===opt.base):null;mslCam.m=null;mslCam.hold=0;report=[];tgtIdx=0;claexT=0;
   hover=false;stolT=0;fuel=1;bingo=false;empty=false;health=100;buildWpn(m,t);addStores(t);paOn=false;flares=T.flares;chaff=T.flares;chaffT=0;ammo=T.gun;firing=false;fireCool=0;kills=0;flareT=0;
   lock.t=null;lock.time=0;lock.locked=false;ringIdx=0;elapsed=0;t0=performance.now();view='ext';hv.set(0,0,0);vel.set(0,0,0);prevVel.set(0,0,0);gFilt=1;trim=0;rud=0;
@@ -2714,8 +2719,12 @@ function setCamFov(){camera.fov=view!=='ext'?FOVC:65;camera.near=view!=='ext'?.1
 $('bView').onclick=()=>{if(mslCam.m||mslCam.hold>0){mslCam.m=null;mslCam.hold=0;return;}view={ext:'cock',cock:'look',look:'ext'}[view];setCamFov();hy=hp=0;if(view==='cock'&&!lookHint){lookHint=true;setTimeout(()=>toast('Arrastra en la parte de arriba de la pantalla para girar la cabeza',4),1600);}toast({ext:'Vista exterior',cock:'Vista cabina',look:'Cabina: mirando al barco o al blanco'}[view],1.5);};
 $('bSnd').onclick=()=>{muted=!muted;if(muted&&window.speechSynthesis){VQ.length=0;vCur=null;try{window.speechSynthesis.cancel()}catch(e){}}$('bSnd').textContent=muted?'Sin sonido':'Sonido';};
 (()=>{let v=null;try{v=localStorage.getItem('lt');}catch(e){}const on=v!=='0';$('lt').checked=on;document.body.classList.toggle('lt',on);})();
-let EXPO=1.8,SENS=.55,trim=0,rud=0;const SL={x:[.3,2.3],m:[.4,2],s:[.55,1.8],n:[.8,1.5],r:[1.1,1.3]};function applySens(k){[SENS,EXPO]=SL[k]||SL.s;}
-(()=>{let v='m';try{v=localStorage.getItem('sens')||'m';}catch(e){}$('sens').value=v;applySens(v);})();
+let EXPO=1.8,SENS=.55,trim=0,rud=0,PRECM=false,PRECA=true,HOLD=true,ATT=null,precWas=null;
+/* CTL1: modo precisión (x0,5): manual con PREC o automático en remolque, repostaje cerca del cisterna y final con el tren fuera */
+function precOn(){if(PRECM)return true;if(!PRECA||state!=='fly')return false;if(GLD&&GLD.tow)return true;if(mode==='aar'&&tanker&&tanker.g&&plane.position.distanceTo(tanker.g.position)<400)return true;return gearDown&&phase==='ret'&&!!ship&&plane.position.y-ship.deckY<450;}
+function precK(){const on=precOn();if(on!==precWas){precWas=on;const b=$('bPrec');if(b)b.classList.toggle('on',on);if(state==='fly'&&!PRECM)toast(on?'Modo precisión: mando más fino':'Modo precisión desactivado',1.2);}return on?.5:1;}const SL={x:[.3,2.3],m:[.4,2],s:[.55,1.8],n:[.8,1.5],r:[1.1,1.3]};function applySens(k){[SENS,EXPO]=SL[k]||SL.s;}
+(()=>{let v='m';try{v=localStorage.getItem('sens')||'m';}catch(e){}$('sens').value=v;applySens(v);let p='a',hd='h';try{p=localStorage.getItem('prec')||'a';hd=localStorage.getItem('hold')||'h';}catch(e){}$('precSel').value=p;PRECA=p==='a';$('holdSel').value=hd;HOLD=hd==='h';
+  $('precSel').onchange=()=>{PRECA=$('precSel').value==='a';try{localStorage.setItem('prec',$('precSel').value);}catch(e){}};$('holdSel').onchange=()=>{HOLD=$('holdSel').value==='h';try{localStorage.setItem('hold',$('holdSel').value);}catch(e){}};})();
 $('sens').onchange=()=>{const v=$('sens').value;applySens(v);try{localStorage.setItem('sens',v);}catch(e){}};
 (()=>{$('failSel').value=FAILS;$('failSel').onchange=()=>{FAILS=$('failSel').value;try{localStorage.setItem('fail',FAILS);}catch(e){}};})();
 (()=>{$('toneSel').value=TONE;$('toneSel').onchange=()=>{try{localStorage.setItem('tone',$('toneSel').value);}catch(e){}location.reload();};})();
@@ -2917,7 +2926,7 @@ function tiltRaw(e){const a=(screen.orientation&&screen.orientation.angle)||wind
 addEventListener('deviceorientation',e=>{if(e.beta==null)return;const [r,p]=tiltRaw(e);tilt.r=r;tilt.p=p;tilt.have=true;});
 function tiltCenter(){tilt.r0=tilt.r;tilt.p0=tilt.p;}
 function tiltUpdate(){if(CTL!=='t'||!tilt.have||sid!==null||!(state==='fly'||state==='deck'))return;const dz=v=>Math.abs(v)<.06?0:v;
-  input.roll=dz(clamp((tilt.r-tilt.r0)/28,-1,1));const pp=clamp((tilt.p-tilt.p0)/22,-1,1);input.pitch=dz(invert?pp:-pp);}
+  input.roll=curve(dz(clamp((tilt.r-tilt.r0)/28,-1,1)));const pp=clamp((tilt.p-tilt.p0)/22,-1,1);input.pitch=curve(dz(invert?pp:-pp));}
 function applyCtl(){document.body.classList.toggle('noped',PEDS==='a');if(state==='fly'||state==='deck'){$('ped').classList.toggle('hide',PEDS==='a');$('tiltC').classList.toggle('hide',CTL!=='t'&&PEDS!=='g');if(PEDS==='g'&&CTL!=='t'&&tilt.have)tiltCenter();}}
 /* VSM7: pedales con el giroscopio (girar el móvil como un volante) o mezcla fija palanca->pedal; opcional, el dedo en los pedales manda */
 function pedUpdate(){if(pid!==null||!(state==='fly'||state==='deck'))return;let v=null;if(PEDS==='g'&&CTL!=='t'&&tilt.have){v=clamp((tilt.r-tilt.r0)/25,-1,1);if(Math.abs(v)<.08)v=0;}else if(PEDS==='x3'||PEDS==='x6')v=clamp(input.roll*(PEDS==='x6'?.6:.3),-1,1);if(v===null)return;rud=v;pedK.style.left=(50+v*40)+'%';}
@@ -2932,7 +2941,7 @@ function tdDraw(){let el=$('tdbg');if(!TDBG){if(el)el.remove();return;}if(!el){e
   $('pedSel').onchange=()=>{PEDS=$('pedSel').value;rud=0;try{localStorage.setItem('peds2',PEDS);}catch(e){}if(PEDS==='g'&&window.DeviceOrientationEvent&&DeviceOrientationEvent.requestPermission)DeviceOrientationEvent.requestPermission().catch(()=>{});};
   $('tdbgC').checked=TDBG;$('tdbgC').onchange=()=>{TDBG=$('tdbgC').checked;try{localStorage.setItem('tdbg',TDBG?'1':'');}catch(e){}tdDraw();};})();
 $('tiltC').addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();tiltCenter();toast('Mando centrado',1);});
-const endStick=e=>{if(e.pointerId===pid){pedEnd();return;}if(e.pointerId===lid){lid=null;return;}if(e.pointerId!==sid)return;sid=null;input.roll=input.pitch=0;base.style.display=knob.style.display='none';};
+let pcN=0;const endStick=e=>{if(e.type==='pointercancel'&&state==='fly'&&++pcN===2)toast('El móvil ha cancelado tus toques (gesto del sistema). En Motorola: Ajustes → Gestos → desactiva «Captura con tres dedos»',5);if(e.pointerId===pid){pedEnd();return;}if(e.pointerId===lid){lid=null;return;}if(e.pointerId!==sid)return;sid=null;input.roll=input.pitch=0;base.style.display=knob.style.display='none';};
 ['pointerup','pointercancel','lostpointercapture'].forEach(ev=>zone.addEventListener(ev,endStick));
 const thr=$('thr');let tid=null;
 function setThr(e){const r=thr.getBoundingClientRect();let v=clamp(1-(e.clientY-r.top)/r.height,0,1);if(thrInv()){v=1-v;for(const d of [0,.5,1])if(Math.abs(v-d)<.05)v=d;}else for(const d of [0,.6,.85,1])if(Math.abs(v-d)<.025)v=d;throttle=v;}
@@ -2946,11 +2955,11 @@ const bG=$('bGun');let gT=0;const gOn=()=>{firing=true;bG.classList.add('on');},
 bG.addEventListener('touchstart',e=>{e.preventDefault();gT=performance.now();gOn();},{passive:false});['touchend','touchcancel'].forEach(ev=>bG.addEventListener(ev,e=>{e.preventDefault();gOff();},{passive:false}));
 bG.addEventListener('pointerdown',e=>{if(e.pointerType==='touch'||performance.now()-gT<600)return;e.preventDefault();gOn();});['pointerup','pointercancel','pointerleave'].forEach(ev=>bG.addEventListener(ev,e=>{if(e.pointerType==='touch')return;gOff();}));
 const tap=(id,fn)=>{const el=$(id);let tt=0;el.addEventListener('touchstart',e=>{e.preventDefault();tt=performance.now();fn();},{passive:false});el.addEventListener('pointerdown',e=>{if(e.pointerType==='touch'||performance.now()-tt<600)return;e.preventDefault();fn();});};
-function setTrim(v){trim=clamp(Math.round(v*100)/100,-.3,.3);const k=$('trimK');k.style.top=(50-(invert?-trim:trim)/.3*40)+'%';k.textContent=(trim>0?'+':'')+(Math.round(trim*200)/10);}
+function setTrim(v){trim=clamp(Math.round(v*200)/200,-.3,.3);const k=$('trimK');k.style.top=(50-(invert?-trim:trim)/.3*40)+'%';k.textContent=(trim>0?'+':'')+(Math.round(trim*200)/10);}
 const trimBy=d=>{setTrim(trim+d);toast('Compensador '+(trim>0?'+':'')+(Math.round(trim*200)/10),1);};
-const trimL=$('trimL');let trid=null,trTap=0;
-function trimAt(e){const r=trimL.getBoundingClientRect();let v=(.5-(e.clientY-r.top)/r.height)/.4*.3;if(invert)v=-v;if(Math.abs(v)<.012)v=0;setTrim(v);}
-trimL.addEventListener('pointerdown',e=>{e.preventDefault();const n=performance.now();if(n-trTap<320){trTap=0;setTrim(0);toast('Compensador a cero',1);return;}trTap=n;trid=e.pointerId;trimL.setPointerCapture(trid);trimAt(e);});
+const trimL=$('trimL');let trid=null,trTap=0,trY0=0,trV0=0;
+function trimAt(e){const r=trimL.getBoundingClientRect();let d=(trY0-e.clientY)/r.height*.2;if(invert)d=-d;let v=trV0+d;if(Math.abs(v)<.004)v=0;setTrim(v);}/* CTL1: el compensador se mueve arrastrando (relativo), despacio y en pasos de 0,005 */
+trimL.addEventListener('pointerdown',e=>{e.preventDefault();const n=performance.now();if(n-trTap<320){trTap=0;setTrim(0);toast('Compensador a cero',1);return;}trTap=n;trid=e.pointerId;trimL.setPointerCapture(trid);trY0=e.clientY;trV0=trim;});
 trimL.addEventListener('pointermove',e=>{if(e.pointerId===trid)trimAt(e);});['pointerup','pointercancel','lostpointercapture'].forEach(ev=>trimL.addEventListener(ev,e=>{if(e.pointerId===trid)trid=null;}));
 const ped=$('ped'),pedK=$('pedK');let pid=null;
 function setPed(e){const r=ped.getBoundingClientRect(),v=clamp(((e.clientX-r.left)/r.width)*2-1,-1,1);rud=Math.abs(v)<.12?0:v;pedK.style.left=(50+v*40)+'%';}
@@ -2964,6 +2973,7 @@ const flapL=$('flapL');let fid=null;
 function flapAt(e){const r=flapL.getBoundingClientRect(),y=(e.clientY-r.top)/r.height,n=y<1/3?0:y<2/3?1:2;if(n===flaps)return;if(n>flaps&&speed>140&&(state==='fly')&&!T.glider){toast('Demasiado rápido para más flaps (máx. 270 nudos)',1.5);return;}setFlaps(n);sfx('flap');toast('Flaps '+['arriba','medios','abajo'][n],1);}
 flapL.addEventListener('pointerdown',e=>{e.preventDefault();fid=e.pointerId;flapL.setPointerCapture(fid);flapAt(e);});
 flapL.addEventListener('pointermove',e=>{if(e.pointerId===fid&&!(T&&T.glider))flapAt(e);});['pointerup','pointercancel','lostpointercapture'].forEach(ev=>flapL.addEventListener(ev,e=>{if(e.pointerId===fid)fid=null;}));
+(()=>{const b=$('bPrec');if(!b)return;b.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();PRECM=!PRECM;precWas=null;toast(PRECM?'Precisión fija: mando a la mitad':'Precisión '+(PRECA?'automática':'quitada'),1.4);});})();
 function toggleAB(){setAB(!abrk);toast(abrk?'Aerofrenos fuera':'Aerofrenos dentro',1);}
 tap('abSw',toggleAB);let ejT=0;function ejectAsk(){if(state!=='fly'||ejected)return;const n=performance.now();if(n-ejT<1300){eject();ejT=0;}else{ejT=n;toast('Pulsa otra vez para EYECTAR',1.3);}}
 tap('bEj',ejectAsk);tap('fmSw',cycleFM);
@@ -3254,7 +3264,7 @@ function fly(dt){
   let pi=input.pitch,ro=input.roll,yaw=rud;const ku=keys['arrowup']||keys['w'],kd=keys['arrowdown']||keys['s'];
   if(ku||kd||Math.abs(KS.p)>.02)pi=KS.p;if(keys['arrowleft']||keys['a']||keys['arrowright']||keys['d']||Math.abs(KS.r)>.02)ro=KS.r;
   if(keys['r'])throttle=Math.min(1,throttle+dt*.6);if(keys['f'])throttle=Math.max(0,throttle-dt*.6);
-  pi=clamp(pi*SENS+trim,-1,1);ro*=SENS;if(keys['q']||keys['e']||Math.abs(KS.y)>.02)yaw=KS.y;if(glocT>0||ejected){pi=0;ro=0;yaw=0;}
+  {const pk=precK();pi=clamp(pi*SENS*pk+trim,-1,1);ro*=SENS*pk;}if(keys['q']||keys['e']||Math.abs(KS.y)>.02)yaw=KS.y;if(glocT>0||ejected){pi=0;ro=0;yaw=0;}
   {const en=engN<0?throttle:engN,fk=.45+.55*sigNow();fuel=Math.max(0,fuel-dt*(hover?.0035:(.0004+en*.0012+(T.ab&&en>.85?.003*(en-.85)/.15:0))*fk));}if(dmg.leak)fuel=Math.max(0,fuel-dt*.004);if(TL().fuelK<1)fuel=Math.min(1,fuel+dt*(1-TL().fuelK)*(hover?.0035:(.0004+throttle*.0012)));
   if(fuel<.2&&!bingo){bingo=true;toast('BINGO: poco combustible, vuelve',3);}if(fuel===0&&!empty){empty=true;toast('Sin combustible',3);}
   if(T.glider){fuel=1;bingo=false;if(T.noFlaps&&flaps)setFlaps(0);if(GLD){GLD.fwT=(GLD.fwT||0)-dt;if(flaps&&speed>30.6&&GLD.fwT<=0){GLD.fwT=6;toast('Flaps fuera: máximo 110 km/h',2.2);speak('Velocidad máxima con flaps');vib([30,30,30]);}}}const th=T.glider?0:engStep(dt),q=plane.quaternion,sg=sigNow(),Mn=machNow();if(atcOn()&&!T.glider)throttle=clamp(throttle+(T.app-kias())*.012*dt,.05,.85);prevPos.copy(plane.position);
@@ -3268,7 +3278,8 @@ function fly(dt){
   if(T.fbw&&pi>0&&state==='fly'){pi=Math.min(pi,clamp((T.aoaMax-5-aoa)/5,0,1));pi*=clamp((T.gLim-gFilt)/1.2,0,1);}/* HJ1: control de vuelo digital del Hürjet: limita ángulo de ataque y g; tirando a fondo gira al máximo sin entrar en pérdida */
   plane.rotateX(pi*prate*dt*(lowS?.6:1));plane.rotateZ(-ro*T.roll*dt*(lowS?.5:1)*(dmg.hyd?.5:1));if(dmg.wing)plane.rotateZ(dmg.wing*.12*dt);
   if(lowS&&PEDS==='a'&&!yaw)yaw=ro*.8;if((T.glider||T.gyro)&&PEDS==='a'&&!yaw)yaw=ro*.2*clamp(speed/25,.5,1.5);if(lowS)q.premultiply(qa.setFromAxisAngle(Y,-yaw*.6*dt));else if(T.glider||T.gyro){const vf=Math.max(va.dot(f),8),sbt=clamp(va.dot(r)/vf,-.7,.7);plane.rotateY(-GL_DIR*(sbt+GL_RUD*yaw)*dt);}/* VSM9: velero con estabilidad de dirección (el morro sigue al aire) y pedal que da un ángulo de derrape: con palanca a un lado y pedal al otro, resbale */else plane.rotateY(-yaw*.35*dt);if(T.glider)plane.rotateY(ro*.14*clamp(speed/25,.5,1.5)*dt);/* VSM: guiñada adversa: al alabear, el morro se va al lado contrario; se corrige con pedal (el hilo de lana lo muestra) */
-  r.set(1,0,0).applyQuaternion(q);u.set(0,1,0).applyQuaternion(q);if(aidNow==='c'&&Math.abs(ro)<.05&&u.y>0)plane.rotateZ(-r.y*(lowS?2:1.1)*dt);
+  r.set(1,0,0).applyQuaternion(q);u.set(0,1,0).applyQuaternion(q);const hold=HOLD&&state==='fly'&&!T.glider&&!T.gyro&&!lowS&&!ejected&&glocT<=0&&Math.abs(ro)<.03&&Math.abs(pi-trim)<.03&&u.y>.2&&plane.position.y-Math.max(heightAt(plane.position.x,plane.position.z),0)>8;
+  if(hold){const fq=fwdOf(q),pN=Math.asin(clamp(fq.y,-1,1)),bN=Math.asin(clamp(-r.y,-1,1));if(!ATT)ATT={p:clamp(pN,-.6,.6),b:Math.abs(bN)<.09?0:clamp(bN,-1.2,1.2)};plane.rotateZ(-(ATT.b-bN)*1.6*dt);if(Math.abs(ATT.p-pN)<.5)plane.rotateX((ATT.p-pN)*1.3*dt);}/* CTL1: al soltar la palanca mantiene la inclinación y el morro */else{ATT=null;if(aidNow==='c'&&Math.abs(ro)<.05&&u.y>0)plane.rotateZ(-r.y*(lowS?2:1.1)*dt);}
   if(aidNow!=='r'&&lowS&&Math.abs(pi-trim)<.05){f=fwdOf(q);plane.rotateX((0-Math.asin(clamp(f.y,-1,1)))*1.2*dt);}
   f=fwdOf(q);u.set(0,1,0).applyQuaternion(q);r.set(1,0,0).applyQuaternion(q);vfw=va.dot(f);const vu=va.dot(u),vr=va.dot(r);
   const tA=thrustAcc(th)*engF()/mF*(hover?1:thrustK(sg,Mn)),acc=f.clone().multiplyScalar(Math.cos(nz)*tA).addScaledVector(u,Math.sin(nz)*tA).add(V().set(0,-9.8,0));
@@ -4125,13 +4136,47 @@ function updFPS(dt){fpsN++;fpsT+=dt;if(fpsT<.5)return;fpsV=fpsN/fpsT;fpsN=0;fpsT
 function updFml(){const c=curTOD==='n'?0x8fe07a:(curTOD==='a'||curTOD==='m')?0x6f8a66:0x5a625c;if(fmlM.color.getHex()!==c)fmlM.color.setHex(c);}
 /* ---------- Fase 7: mando de consola o joystick (Bluetooth o USB) ---------- */
 const GP={i:-1,a0:null,act:[],prev:[],name:''};
-addEventListener('gamepadconnected',e=>{GP.i=e.gamepad.index;GP.a0=e.gamepad.axes.slice();GP.act=[];GP.name=e.gamepad.id;toast('Mando conectado: '+(e.gamepad.mapping==='standard'?'mando de consola':'joystick'),3);});
+addEventListener('gamepadconnected',e=>{if(GPC)gpCfgDraw();GP.i=e.gamepad.index;GP.a0=e.gamepad.axes.slice();GP.act=[];GP.name=e.gamepad.id;toast('Mando conectado: '+(e.gamepad.mapping==='standard'?'mando de consola':'joystick'),3);});
 addEventListener('gamepaddisconnected',e=>{if(e.gamepad.index===GP.i){GP.i=-1;toast('Mando desconectado',2);}});
 /* MEJ16: el mando vibra con las sacudidas, la G alta, el cañón y los impactos (si el mando lo admite) */
 const GPR={t:0,hit:0};function gpRumble(g,dt){GPR.t-=dt;if(GPR.t>0||!g.vibrationActuator||!g.vibrationActuator.playEffect||!VIB)return;GPR.t=.1;GPR.hit=Math.max(0,GPR.hit-.1);
   const fly=state==='fly'&&!dead,st=fly?Math.min(1,BUF*.9+Math.max(0,gFilt-6)*.08+GPR.hit):0,wk=fly?Math.min(1,(firing&&ammo>0?.5:0)+Math.max(0,speed-250)/400):0;
   if(st<.03&&wk<.03)return;try{g.vibrationActuator.playEffect('dual-rumble',{duration:120,strongMagnitude:st,weakMagnitude:wk});}catch(e){}}
-function gpUpdate(dt){if(GP.i<0||!navigator.getGamepads)return;const g=navigator.getGamepads()[GP.i];if(!g)return;gpRumble(g,dt);const A=g.axes,B=g.buttons.map(b=>b&&(b.pressed||b.value>.5)),dz=v=>Math.abs(v)<.08?0:v;
+/* MAN1: asignación de ejes y botones de varios mandos a la vez (palanca, gases y pedales pueden ser aparatos distintos, p. ej. T.16000M + TWCS + T.Flight Rudder) */
+const GPAX=[['roll','Alabeo (palanca a la derecha)'],['pitch','Cabeceo (tira de la palanca hacia ti)'],['yaw','Pedales / timón (pedal derecho o gira la palanca a la derecha)'],['thr','Gases (llévalos adelante, a fondo)'],['trimA','Compensador en eje (hacia ti = morro arriba)']];
+const GPBT=[['fire','Cañón (mantener)'],['msl','Disparar misil o bomba'],['wpn','Arma siguiente'],['flr','Bengalas'],['act','Acción / soltar cable'],['view','Cambiar vista'],['gear','Tren'],['flaps','Flaps'],['ab','Aerofrenos'],['trU','Compensador: morro arriba'],['trD','Compensador: morro abajo'],['prec','Modo precisión'],['menu','Menú / pausa']];
+let GPM={ax:{},bt:{}};try{const s=JSON.parse(localStorage.getItem('gpmap')||'null');if(s&&s.ax&&s.bt)GPM=s;}catch(e){}
+function gpSave(){try{localStorage.setItem('gpmap',JSON.stringify(GPM));}catch(e){}}
+function gpPads(){if(!navigator.getGamepads)return [];return Array.from(navigator.getGamepads()).filter(g=>g&&g.connected!==false);}
+function gpAx(b){if(!b)return null;const g=gpPads().find(p=>p.id===b.d);if(!g||g.axes.length<=b.k)return null;return g.axes[b.k]*(b.inv?-1:1);}
+function gpBt(b){if(!b)return false;const g=gpPads().find(p=>p.id===b.d);const x=g&&g.buttons[b.k];return !!(x&&(x.pressed||x.value>.5));}
+const GPP={};function gpMapped(dt){const fly=state==='fly'||state==='deck',dz=v=>Math.abs(v)<.06?0:(v-Math.sign(v)*.06)/.94,cv=v=>Math.sign(v)*Math.pow(Math.abs(v),EXPO*.8);
+  if(fly&&sid===null){const r=gpAx(GPM.ax.roll),p=gpAx(GPM.ax.pitch);if(r!=null)input.roll=cv(dz(r));if(p!=null)input.pitch=cv(dz(p));}
+  if(fly&&pid===null){const y=gpAx(GPM.ax.yaw);if(y!=null)rud=dz(y);}
+  if(fly&&tid===null){const t=gpAx(GPM.ax.thr);if(t!=null){let v=clamp((1+t)/2,0,1);if(v<.02)v=0;if(v>.98)v=1;throttle=v;}}
+  {const ta=gpAx(GPM.ax.trimA);if(ta!=null&&fly)setTrim(ta*.3);}
+  const B={};for(const [k] of GPBT)B[k]=gpBt(GPM.bt[k]);const pr=k=>B[k]&&!GPP[k];
+  if(fly&&B.fire!==!!GPP.fire)firing=B.fire;if(pr('msl'))fireMissile();if(pr('wpn'))cycleWpn(1);if(pr('flr'))dropFlares();if(pr('act'))act();if(pr('view'))$('bView').onclick();if(pr('gear'))toggleGear();if(pr('flaps'))cycleFlaps();if(pr('ab'))toggleAB();
+  if(B.trU||B.trD){GPP.trT=(GPP.trT||0)-dt;if(GPP.trT<=0){GPP.trT=pr('trU')||pr('trD')?.35:.08;setTrim(trim+(B.trU?.005:-.005));}}else GPP.trT=0;
+  if(pr('prec')){PRECM=!PRECM;precWas=null;toast(PRECM?'Precisión fija':'Precisión '+(PRECA?'automática':'quitada'),1.2);}if(pr('menu')&&state!=='menu')goMenu();Object.assign(GPP,B);}
+function gpHasMap(){return Object.keys(GPM.ax).length+Object.keys(GPM.bt).length>0;}
+let GPC=null;function gpCfgOpen(){let el=$('gpCfg');if(!el){el=document.createElement('div');el.id='gpCfg';document.body.appendChild(el);}el.classList.remove('hide');GPC={want:null,base:null};gpCfgDraw();gpCfgLoop();}
+function gpCfgClose(){const el=$('gpCfg');if(el)el.remove();GPC=null;gpSave();}
+function gpNm(id){return (id||'').replace(/\s*\(.*?\)\s*/g,' ').trim().slice(0,28)||'mando';}
+function gpCfgDraw(){const el=$('gpCfg');if(!el)return;const pads=gpPads();let s='<h3>Mandos, joysticks y pedales</h3><div style="font-size:13px;opacity:.85;margin-bottom:8px">Conectados: '+(pads.length?pads.map(p=>gpNm(p.id)).join(' · '):'ninguno (mueve una palanca o pulsa un botón para que el navegador lo vea; en el móvil, por Bluetooth o con adaptador USB-C)')+'</div>';
+  s+='<h3>Ejes</h3>';for(const [k,t] of GPAX){const b=GPM.ax[k],w=GPC&&GPC.want&&GPC.want.k===k;s+='<div class="gr"><b>'+t.split(' (')[0]+'</b><span class="gv">'+(w?'<span style="color:#ffd77a">'+t.split('(')[1].replace(')','')+'…</span>':b?gpNm(b.d)+' · eje '+b.k+(b.inv?' (invertido)':''):'sin asignar')+'</span><div class="bar"><i id="gpb_'+k+'" style="left:50%"></i></div><button data-a="'+k+'"'+(w?' class="w"':'')+'>'+(w?'Esperando':'Asignar')+'</button>'+(b?'<button class="x" data-ca="'+k+'">✕</button>':'')+'</div>';}
+  s+='<h3>Botones</h3>';for(const [k,t] of GPBT){const b=GPM.bt[k],w=GPC&&GPC.want&&GPC.want.k===k;s+='<div class="gr"><b>'+t+'</b><span class="gv">'+(w?'<span style="color:#ffd77a">pulsa el botón…</span>':b?gpNm(b.d)+' · botón '+b.k:'sin asignar')+'</span><button data-b="'+k+'"'+(w?' class="w"':'')+'>'+(w?'Esperando':'Asignar')+'</button>'+(b?'<button class="x" data-cb="'+k+'">✕</button>':'')+'</div>';}
+  s+='<div style="display:flex;gap:10px;margin-top:14px;flex-wrap:wrap"><button id="gpOk">Hecho</button><button class="x" id="gpClr">Borrar todo (mando automático)</button></div><div style="font-size:12px;opacity:.7;margin-top:10px">Sin asignaciones, el juego usa el mando automáticamente (consola: sticks y gatillos; joystick: ejes habituales). Con alguna asignación, solo valen las tuyas. El dedo en pantalla siempre tiene prioridad.</div>';
+  el.innerHTML=s;el.querySelectorAll('button[data-a]').forEach(b=>b.onclick=()=>{GPC.want={t:'a',k:b.dataset.a};GPC.base=gpPads().map(p=>({id:p.id,a:p.axes.slice(),b:p.buttons.map(x=>x.pressed)}));gpCfgDraw();});
+  el.querySelectorAll('button[data-b]').forEach(b=>b.onclick=()=>{GPC.want={t:'b',k:b.dataset.b};GPC.base=gpPads().map(p=>({id:p.id,a:p.axes.slice(),b:p.buttons.map(x=>x.pressed)}));gpCfgDraw();});
+  el.querySelectorAll('button[data-ca]').forEach(b=>b.onclick=()=>{delete GPM.ax[b.dataset.ca];gpSave();gpCfgDraw();});el.querySelectorAll('button[data-cb]').forEach(b=>b.onclick=()=>{delete GPM.bt[b.dataset.cb];gpSave();gpCfgDraw();});
+  $('gpOk').onclick=gpCfgClose;$('gpClr').onclick=()=>{GPM={ax:{},bt:{}};gpSave();gpCfgDraw();};}
+function gpLearn(){if(!GPC||!GPC.want)return false;const pads=gpPads(),w=GPC.want;for(const p of pads){let b0=GPC.base.find(x=>x.id===p.id);if(!b0){b0={id:p.id,a:p.axes.slice(),b:p.buttons.map(x=>x.pressed)};GPC.base.push(b0);}
+    if(w.t==='a'){for(let k=0;k<p.axes.length;k++){const d=p.axes[k]-(b0.a[k]||0);if(Math.abs(d)>.5){GPM.ax[w.k]={d:p.id,k,inv:d<0};GPC.want=null;gpSave();return true;}}}
+    else{for(let k=0;k<p.buttons.length;k++){if(p.buttons[k].pressed&&!b0.b[k]){GPM.bt[w.k]={d:p.id,k};GPC.want=null;gpSave();return true;}}}}return false;}
+function gpCfgLoop(){if(!GPC)return;if(gpLearn())gpCfgDraw();for(const [k] of GPAX){const i=$('gpb_'+k),v=gpAx(GPM.ax[k]);if(i)i.style.left=(50+(v==null?0:v)*50)+'%';}requestAnimationFrame(gpCfgLoop);}
+(()=>{const b=$('gpCfgB');if(b)b.onclick=e=>{e.preventDefault();gpCfgOpen();};})();
+function gpUpdate(dt){if(!navigator.getGamepads)return;if(gpHasMap()){if(!GPC)gpMapped(dt);return;}if(GP.i<0)return;const g=navigator.getGamepads()[GP.i];if(!g)return;gpRumble(g,dt);const A=g.axes,B=g.buttons.map(b=>b&&(b.pressed||b.value>.5)),dz=v=>Math.abs(v)<.08?0:v;
   A.forEach((v,k)=>{if(!GP.act[k]&&Math.abs(v-(GP.a0[k]||0))>.2)GP.act[k]=true;});const on=k=>A.length>k&&GP.act[k];const fly=state==='fly'||state==='deck',st=g.mapping==='standard';
   if(fly&&sid===null){if(on(0)||on(1)){input.roll=Math.sign(A[0])*Math.pow(Math.abs(dz(A[0])),1.4);input.pitch=Math.sign(A[1])*Math.pow(Math.abs(dz(A[1])),1.4);}
     if(st){if(on(2))rud=dz(A[2]);const rt=g.buttons[7]?g.buttons[7].value:0,lt=g.buttons[6]?g.buttons[6].value:0;if(rt>.05||lt>.05)throttle=clamp(throttle+(rt-lt)*dt*.6,0,1);}
