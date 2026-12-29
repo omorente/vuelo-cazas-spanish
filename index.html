@@ -2074,7 +2074,7 @@ function makeDo27(){const g=new THREE.Group(),W=mat(0x4f5c3c),R=mat(0x3f4a30),dk
   return {g,prop,disc};}
 /* ---------- Barcos ---------- */
 const TAN12=Math.tan(12*D2R),S9=Math.sin(9*D2R),C9=Math.cos(9*D2R);
-function decMat(tx,t){const n=numMat(tx),lt={hj:1,av8:1,pc21:1}[t],m=new THREE.MeshLambertMaterial({map:n.map,transparent:true,side:DS,color:lt?0x9ba4aa:0x23282c,opacity:.88,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-2,depthWrite:false});return m;}
+function decMat(tx,t){const n=numMat(tx),lt={hj:1,av8:1}[t],m=new THREE.MeshLambertMaterial({map:n.map,transparent:true,side:DS,color:lt?0x9ba4aa:0x23282c,opacity:.88,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-2,depthWrite:false});return m;}
 function numMat(t){const c=document.createElement('canvas');c.width=128;c.height=64;const x=c.getContext('2d');x.fillStyle='#fff';{let z=54;do{x.font='bold '+z+'px sans-serif';z-=2;}while(z>14&&x.measureText(t).width>122);}x.textAlign='center';x.textBaseline='middle';x.fillText(t,64,34);return new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(c),transparent:true,side:DS});}
 function box(w,h,l,m,x,y,z,ry,rx){const b=new THREE.Mesh(new THREE.BoxGeometry(w,h,l),m);b.position.set(x,y,z);if(ry)b.rotation.y=ry;if(rx)b.rotation.x=rx;return b;}
 function wake(g,w,z){const k=new THREE.Mesh(new THREE.PlaneGeometry(w,500),new THREE.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:.3,depthWrite:false}));k.rotation.x=-Math.PI/2;k.position.set(0,2.3,z+250);g.add(k);}
